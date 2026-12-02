@@ -1,7 +1,7 @@
 import { getSymbolCode, getTree, huffmanEncode } from "../utils/buildTree";
 import { Dispatch, FC, SetStateAction, useState } from "react";
 import Tree from "react-d3-tree";
-import { RawNodeDatum } from "react-d3-tree/lib/types/common";
+import type { RawNodeDatum } from "react-d3-tree";
 
 export interface AnalyzedSymbol {
   char: string;
@@ -67,7 +67,7 @@ export const HuffmanEncoder: FC = () => {
           return accumulated.concat([[currentChar, 1]]);
         }
       },
-      []
+      [],
     );
 
     //console.log("analyzedArray:", countedUniqueArray); // [['h',11],['a',3],...]
@@ -133,7 +133,7 @@ export const HuffmanEncoder: FC = () => {
         acc +
         (currDefinition.code as string)?.length *
           frequencyTable[index].probability,
-      0
+      0,
     );
     let H = frequencyTable.reduce((acc, currDefinition, index) => {
       /* H = SUM(-pi * log2(pi)) for all i, where i are the symbols */
